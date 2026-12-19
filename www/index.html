@@ -9,31 +9,36 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:15px system-ui,Roboto,sans-serif}
 body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--p)}
-header b{flex:1}nav{display:flex;gap:4px}
+header{display:flex;align-items:center;padding:8px 12px;background:var(--p)}
+header>*{margin-right:8px}header>*:last-child{margin-right:0}header b{flex:1}nav{display:flex}nav button{margin-right:4px}
 button{background:var(--f);color:var(--t);border:0;border-radius:10px;padding:10px 12px;font:inherit;min-height:42px}
 button.on{background:var(--a)}button.acc{background:var(--a);font-weight:700}
 main{flex:1;overflow-y:auto}section{padding-bottom:40px}
 .stage{position:sticky;top:0;z-index:2;background:#000;display:flex;justify-content:center}
-#cv{height:44vh;aspect-ratio:9/16;touch-action:none}
-.tp{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--p)}
-.tp input{flex:1}
+#cv{height:44vh;width:calc(44vh * 9 / 16);touch-action:none}
+.tp{display:flex;align-items:center;padding:8px 12px;background:var(--p)}
+.tp>*{margin-right:10px}.tp input{flex:1;min-width:0}
 .box{padding:10px 12px;border-bottom:1px solid #000;background:var(--bg)}
 .box h3{margin:0 0 8px;font-size:13px;color:var(--m);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.f{display:flex;align-items:center;gap:10px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;margin:6px 0}
+.chips>*{margin:0 6px 6px 0}
+.f{display:flex;align-items:center;margin:8px 0}
+.f>*{margin-right:10px}
 .f span{width:118px;color:var(--m);font-size:13px;flex:none}
 .f input[type=range]{flex:1;min-width:0;accent-color:var(--a)}
 .f output{width:38px;text-align:right;font-size:12px}
 .f input[type=text],.f textarea,.f select{flex:1;min-width:0;background:var(--f);color:var(--t);border:0;border-radius:8px;padding:9px;font:inherit}
 .f input[type=color]{width:46px;height:34px;border:0;padding:0;background:none}
 .trk{margin:10px 0;padding:8px;background:var(--p);border-radius:12px}
-.th{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.th{display:flex;align-items:center;margin-bottom:6px}
+.th>*{margin-right:8px}
 .th .nm{flex:none;min-width:84px;text-align:left}.th input{flex:1;min-width:0;accent-color:var(--a)}
 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
 .st{height:36px;padding:0;background:var(--f)}.st:nth-child(8n+1),.st:nth-child(8n+5){border-left:3px solid #444}
 .st.o{background:var(--a)}.st.cur{outline:2px solid #fff}
-#msg{position:fixed;inset:0;background:#000c;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:9;text-align:center;padding:30px}
+#msg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;text-align:center;padding:30px}
+#err{position:fixed;left:0;right:0;bottom:0;background:#b00020;color:#fff;font-size:12px;padding:8px;z-index:99;white-space:pre-wrap}
+#msg p{margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -49,6 +54,8 @@ main{flex:1;overflow-y:auto}section{padding-bottom:40px}
 <section id="f" hidden><div class="box" id="fk"></div></section>
 </main>
 <div id="msg" hidden><p></p><button id="mc">Cancelar</button></div>
+<div id="err" hidden></div>
+<script>window.onerror=function(m,s,l,c){var e=document.getElementById("err");e.hidden=false;e.textContent="Error: "+m+" (línea "+l+")"};</script>
 <script src="app.js"></script>
 </body>
 </html>
