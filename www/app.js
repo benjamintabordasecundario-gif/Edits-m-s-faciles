@@ -6,6 +6,7 @@ const mk = () => { const c = document.createElement('canvas'); c.width = W; c.he
 const sc = mk(), scx = sc.getContext('2d'), tR = mk(), tC = mk();
 let AC = null; const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
 const h = (t, a = {}, ...k) => { const e = document.createElement(t); Object.assign(e, a); k.flat().forEach(c => e.append(c)); return e; };
+const reset = (p, ...k) => { while (p.firstChild) p.removeChild(p.firstChild); k.forEach(x => p.append(x)); };
 const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 
 /* ---------- Estado ---------- */
@@ -276,7 +277,7 @@ const seek = t => { stop(true); $('#tm').value = t; draw(t); $('#tl').textConten
 const updTotal = () => { $('#tm').max = total(); $('#tl').textContent = fmt(S.t) + ' / ' + fmt(total()); };
 
 function buildScene() {
-  const p = $('#sp'); p.replaceChildren(h('h3', { textContent: 'ESCENAS' })); const s = S.scenes[S.si];
+  const p = $('#sp'); reset(p, h('h3', { textContent: 'ESCENAS' })); const s = S.scenes[S.si];
   const go = i => { S.si = i; S.li = -1; seek(starts(i) + .4); buildScene(); buildLayers(); };
   const chips = h('div', { className: 'chips' });
   S.scenes.forEach((x, i) => chips.append(btn(i + 1, () => go(i), i === S.si ? 'on' : '')));
@@ -284,5 +285,4 @@ function buildScene() {
     btn('＋', () => { S.scenes.push(newScene()); updTotal(); go(S.scenes.length - 1); }),
     btn('Duplicar', () => { S.scenes.splice(S.si + 1, 0, { ...s, fx: { ...s.fx }, layers: s.layers.map(l => ({ ...l })) }); updTotal(); go(S.si + 1); }),
     btn('Borrar', () => { if (S.scenes.length > 1) { S.scenes.splice(S.si, 1); updTotal(); go(Math.max(0, S.si - 1)); } }));
-  p.append(chips, rng('Duración (tiempos)', s, 'beats', 2, 32, 1, updTotal),
-    sel('Fondo', s, 'bg', [['pueblo', 'Pueblo'], ['rayos', 'Rayos rojos'], ['pasillo', 
+  p.append(chips, rng('Duración (tiempos)', s, 'beats', 2, 32,
